@@ -1,0 +1,7 @@
+---
+layout: layouts/base.njk
+title: Projects
+description: A record of the problem, the work, and what it demonstrates.
+---
+<header class="page-heading"><p class="eyebrow">The portfolio</p><h1>Projects</h1><p class="lead">{{ description }}</p><p>The collection starts with this website. Further project writeups will be added as they are ready to share.</p></header>
+{% set projectItems = collections.projects %}{% include "project-list.njk" %}

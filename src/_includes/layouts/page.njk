@@ -1,0 +1,5 @@
+---
+layout: layouts/base.njk
+---
+<header class="page-heading"><p class="eyebrow">{{ eyebrow or site.acronym }}</p><h1>{{ title }}</h1>{% if description %}<p class="lead">{{ description }}</p>{% endif %}</header>
+<div class="prose page-content">{{ content | safe }}</div>

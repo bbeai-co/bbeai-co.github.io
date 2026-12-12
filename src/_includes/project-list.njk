@@ -1,0 +1,9 @@
+<div class="project-list">
+{% for project in projectItems %}
+  <article class="project-row">
+    <div class="project-index" aria-hidden="true">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</div>
+    <div><p class="eyebrow">{{ project.data.projectType }}</p><h3><a href="{{ project.url }}">{{ project.data.title }} <span aria-hidden="true">↗</span></a></h3><p>{{ project.data.description }}</p></div>
+    <p class="project-status">{{ project.data.status }}</p>
+  </article>
+{% else %}<p>Project writeups are being prepared.</p>{% endfor %}
+</div>

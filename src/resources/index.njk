@@ -1,0 +1,7 @@
+---
+layout: layouts/base.njk
+title: Resources
+description: Templates, notes, and tools to explore and reuse.
+---
+<header class="page-heading"><p class="eyebrow">The library</p><h1>Resources</h1><p class="lead">{{ description }}</p></header>
+<div class="resource-list resource-index">{% for resource in collections.resources %}<article><p class="eyebrow">{{ resource.data.resourceType }}</p><h2><a href="{{ resource.url }}">{{ resource.data.title }} <span aria-hidden="true">↗</span></a></h2><p>{{ resource.data.description }}</p></article>{% endfor %}</div>

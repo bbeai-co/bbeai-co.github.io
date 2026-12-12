@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+---
+<header class="page-heading">
+  <a class="eyebrow back-link" href="/projects/">← All projects</a>
+  <h1>{{ title }}</h1><p class="lead">{{ description }}</p>
+  <dl class="project-meta"><div><dt>Type</dt><dd>{{ projectType }}</dd></div><div><dt>Status</dt><dd>{{ status }}</dd></div>{% if year %}<div><dt>Year</dt><dd>{{ year }}</dd></div>{% endif %}</dl>
+</header>
+<div class="article-layout">
+  <aside class="article-aside"><p class="eyebrow">In this project</p><nav aria-label="Project sections">
+    <a href="#summary">Summary</a><a href="#context">Context & constraints</a><a href="#contribution">Our contribution</a><a href="#approach">Approach</a><a href="#evidence">Evidence & results</a><a href="#limitations">Limitations & status</a><a href="#links">Links & artifacts</a>
+  </nav></aside>
+  <article class="prose">{{ content | safe }}</article>
+</div>
+<section class="contact-strip"><div><p class="eyebrow">Continue the conversation</p><h2>Have a related problem?</h2></div><a class="text-link" href="/contact/">Get in touch <span aria-hidden="true">↗</span></a></section>

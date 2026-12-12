@@ -1,0 +1,23 @@
+---
+permalink: /assets/design-tokens.css
+eleventyExcludeFromCollections: true
+---
+:root {
+  {% for key, value in design.fonts %}--font-{{ key }}: {{ value | safe }};
+  {% endfor %}
+  {% for key, value in design.sizes %}--size-{{ key }}: {{ value }};
+  {% endfor %}
+  {% for key, value in design.layout %}--{{ key }}: {{ value }};
+  {% endfor %}
+}
+{% macro palette(theme) %}
+  color-scheme: {{ theme }};
+  {% for key, value in design.themes[theme] %}--{{ key }}: {{ value }};
+  {% endfor %}
+{% endmacro %}
+:root { {{ palette('dark' if design.defaultTheme == 'dark' else 'light') }} }
+{% if design.defaultTheme == 'system' %}
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { {{ palette('dark') }} } }
+{% endif %}
+:root[data-theme="light"] { {{ palette('light') }} }
+:root[data-theme="dark"] { {{ palette('dark') }} }

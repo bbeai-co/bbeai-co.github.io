@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-default-theme="{{ design.defaultTheme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script src="/assets/theme.js"></script>
+  <link rel="stylesheet" href="/assets/design-tokens.css">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="/" aria-label="{{ site.name }} home"><span class="brand-mark" aria-hidden="true">B<span>↗</span></span>{{ site.acronym }}</a>
+    <nav aria-label="Main navigation">
+      {% for item in site.navigation %}<a href="{{ item.url }}"{% if page.url | currentSection(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+    </nav>
+    <div class="theme-control" hidden>
+      <label class="visually-hidden" for="theme-select">Color theme</label>
+      <select id="theme-select" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">{{ content | safe }}</main>
+  <footer class="site-footer wrap">
+    <div><a class="footer-name" href="/">{{ site.name }}</a><p>{{ site.description }}.</p></div>
+    <div class="footer-links"><a href="/contact/">Get in touch <span aria-hidden="true">↗</span></a><a href="{{ site.github }}">GitHub <span aria-hidden="true">↗</span></a></div>
+    <p class="footer-note">Built with care. Kept simple.</p>
+  </footer>
+</body>
+</html>
